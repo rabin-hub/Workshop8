@@ -1,0 +1,88 @@
+﻿@page "/"
+
+<div class="home-hero">
+    <h1>Wear Your Style</h1>
+    <p>Discover modern fashion made for everyday confidence</p>
+
+    <a href="/products" class="btn-shop">
+        Shop Collection
+    </a>
+</div>
+
+<div class="home-features">
+    <div class="feature-card">
+        <h4>🔥 Trending Styles</h4>
+        <p>Fresh designs updated every week</p>
+    </div>
+
+    <div class="feature-card">
+        <h4>🚚 Fast Delivery</h4>
+        <p>Quick and reliable shipping nationwide</p>
+    </div>
+
+    <div class="feature-card">
+        <h4>💳 Secure Payments</h4>
+        <p>100% safe and trusted payment methods</p>
+    </div>
+</div>
+
+<style>
+    .home-hero {
+        min-height: 70vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: linear-gradient(135deg, #000000, #1a1a1a);
+        color: white;
+        padding: 40px;
+    }
+
+        .home-hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .home-hero p {
+            font-size: 18px;
+            color: #cccccc;
+            margin-bottom: 25px;
+        }
+
+    .btn-shop {
+        background: #ff1744;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+        .btn-shop:hover {
+            background: #ff4569;
+        }
+
+    .home-features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        padding: 40px;
+        background: #f5f5f5;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 25px;
+        border-radius: 16px;
+        text-align: center;
+        box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+    }
+
+        .feature-card h4 {
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+</style>

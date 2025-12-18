@@ -1,0 +1,74 @@
+﻿@page "/food-menu"
+@using workshop8.Models
+@using workshop8.Components.Pages
+
+<h2 class="mb-4">Food Menu</h2>
+
+<div class="mb-3">
+    <button class="btn btn-outline-primary me-2" @onclick="SortByPrice">
+        Sort by Price
+    </button>
+
+    <button class="btn btn-outline-secondary" @onclick="SortByName">
+        Sort by Name
+    </button>
+</div>
+
+<div class="d-flex flex-wrap">
+    @foreach (var item in FoodItems)
+    {
+        <ItemCard Name="@item.Name"
+                  Ingredients="@item.Ingredients"
+                  Price="@item.Price" />
+    }
+</div>
+
+@code {
+    private List<FoodItem> FoodItems = new()
+    {
+        new FoodItem
+        {
+            Name = "Chicken Biryani",
+            Ingredients = "Basmati rice, chicken, spices",
+            Price = 10.50m
+        },
+        new FoodItem
+        {
+            Name = "Paneer Butter Masala",
+            Ingredients = "Paneer, tomato gravy, butter, cream",
+            Price = 9.25m
+        },
+        new FoodItem
+        {
+            Name = "Momo Dumplings",
+            Ingredients = "Flour dough, vegetables, spices",
+            Price = 5.75m
+        },
+        new FoodItem
+        {
+            Name = "Grilled Sandwich",
+            Ingredients = "Bread, cheese, vegetables, butter",
+            Price = 4.99m
+        },
+        new FoodItem
+        {
+            Name = "Chocolate Brownie",
+            Ingredients = "Cocoa, flour, sugar, butter",
+            Price = 3.50m
+        }
+    };
+
+    private void SortByPrice()
+    {
+        FoodItems = FoodItems
+            .OrderBy(item => item.Price)
+            .ToList();
+    }
+
+    private void SortByName()
+    {
+        FoodItems = FoodItems
+            .OrderBy(item => item.Name)
+            .ToList();
+    }
+}

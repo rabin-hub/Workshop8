@@ -1,0 +1,82 @@
+﻿@page "/calculator"
+
+<div class="calculator-wrapper">
+    <div class="calculator-card">
+        <h3 class="text-center mb-4">🧮 Calculator</h3>
+
+        <input type="number" placeholder="Enter first number"
+               class="form-control mb-3"
+               @bind="Number1" />
+
+        <input type="number" placeholder="Enter second number"
+               class="form-control mb-4"
+               @bind="Number2" />
+
+        <div class="d-grid gap-2">
+            <button class="btn btn-outline-primary" @onclick="Add">Add (+)</button>
+            <button class="btn btn-outline-warning" @onclick="Subtract">Subtract (−)</button>
+            <button class="btn btn-outline-success" @onclick="Multiply">Multiply (×)</button>
+            <button class="btn btn-outline-danger" @onclick="Divide">Divide (÷)</button>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Result))
+        {
+            <div class="result-box mt-4">
+                <strong>Result:</strong> @Result
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .calculator-wrapper {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+    }
+
+    .calculator-card {
+        width: 350px;
+        padding: 25px;
+        border-radius: 12px;
+        background: #ffffff;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .result-box {
+        text-align: center;
+        padding: 12px;
+        border-radius: 8px;
+        background-color: #f1f8e9;
+        color: #2e7d32;
+        font-size: 18px;
+    }
+</style>
+
+@code {
+    private double Number1;
+    private double Number2;
+    private string Result = string.Empty;
+
+    private void Add()
+    {
+        Result = (Number1 + Number2).ToString();
+    }
+
+    private void Subtract()
+    {
+        Result = (Number1 - Number2).ToString();
+    }
+
+    private void Multiply()
+    {
+        Result = (Number1 * Number2).ToString();
+    }
+
+    private void Divide()
+    {
+        Result = Number2 == 0 ? "Cannot divide by zero" : (Number1 / Number2).ToString();
+    }
+}

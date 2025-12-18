@@ -1,0 +1,8 @@
+wwwroot\css\app.css
+wwwroot\css\bootstrap\bootstrap.min.css
+wwwroot\css\bootstrap\bootstrap.min.css.map
+wwwroot\index.html
+C:\Users\bhagi\Documents\C8\workshop8\workshop8\wwwroot\css\app.css
+C:\Users\bhagi\Documents\C8\workshop8\workshop8\wwwroot\css\bootstrap\bootstrap.min.css
+C:\Users\bhagi\Documents\C8\workshop8\workshop8\wwwroot\css\bootstrap\bootstrap.min.css.map
+C:\Users\bhagi\Documents\C8\workshop8\workshop8\wwwroot\index.html
